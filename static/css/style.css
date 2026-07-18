@@ -1,0 +1,168 @@
+body{
+    margin:0;
+    padding: 0;
+    background: linear-gradient(
+        135deg,
+        #ffe6f0,
+        #ffd1dc,
+        #f8b6c2
+    );
+    font-family: Arial, sans-serif;
+   
+}
+main{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+h1{
+    color: #ff2d75;
+    font-size: 64px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+p{
+    font-size: 22px;
+    color: #5a3a46;
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+button{
+    padding: 16px 38px;
+    font-size: 18px;
+
+    border: none;
+    border-radius: 50px;
+    
+    cursor: pointer;
+    
+    background: #ff2d75;
+    color: white;
+    
+    transition:all 0.35s ease;
+    box-shadow: 0 8px 20px rgba(255, 45 , 117,0.30);
+}
+button:hover{
+    transform:translateY(-4px) scale(1.05);
+    box-shadow: 0 12px 28px rgba(255, 45 , 117,0.45);
+}
+.hidden{
+    display: none;
+}
+.welcome-card{
+    width: 90%;
+    max-width: 600px;
+    padding: 40px;
+    background: rgba(255, 255,255, 0.20);
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255,255, 0.40);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    backdrop-filter: blur(12px);
+    text-align: center;
+    position: relative;
+}
+.button-group{
+    display: flex;
+    justify-content: center;
+    gap: 20px;  
+}
+#notInterested{
+    position: absolute;
+    transition: left 0.25s ease, top 0.25s ease;
+}
+.fade-out{
+    opacity: 0;
+    transform: scale(0.95);
+
+    transition: opacity 0.8s ease,
+                transform 0.8s ease;
+}
+/*#butterfly-wrapper{
+    position: fixed;
+
+    left: 50%;
+    top: 50%;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    z-index: 9999;
+
+    transition: 
+        left 0.8s ease,
+        top 0.8s ease,
+        opacity 0.8s ease,
+        transform 0.8s ease;
+
+}
+#butterfly{
+
+    width: 120px;
+
+    display: block;
+   
+}*/
+.fly{
+     animation: butterflyFly 1.2s ease-in-out forwards;   
+
+}
+@keyframes butterflyFly {
+    0%{
+        transform: translate(0,0) rotate(0deg) scale(0.9);
+    }
+    20%{
+        transform: translate(20px, -25px) rotate(-8deg) scale(1);
+    }
+    40%{
+        transform: translate(55px, -55px) rotate(6deg) scale(0.95) ;
+    }
+    60%{
+        transform: translate(95px, -95px) rotate(-6deg) scale(0.9) ;
+    }
+    80%{
+        transform: translate(145px, -145px) rotate(8deg) scale(0.82) ;
+    }
+    100%{
+        transform: translate(110px, -110px) rotate(0deg) scale(0.7) ;
+    }
+}
+#butterfly-container{
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    z-index: 9999;
+}
+.generated-butterfly{
+    position: fixed;
+
+    width: 40px;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+    
+    pointer-events: none;
+}
+.generated-butterfly.fly-away{
+    animation: generatedFly 1.2s ease-out forwards;
+}
+@keyframes generatedFly{
+    from{
+        transform: translate(-50%, -50%) scale(1);
+         opacity:1;
+    }
+    to{
+        transform: translate(calc(-50% + var(--flyX)),calc(-50% - var(--flyY))) scale(0.4);
+        opacity: 0;
+    }
+
+}
