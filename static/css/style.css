@@ -74,7 +74,7 @@ button:hover{
 }
 .fade-out{
     opacity: 0;
-    transform: scale(0.95);
+    transform: scale(0.4);
 
     transition: opacity 0.8s ease,
                 transform 0.8s ease;

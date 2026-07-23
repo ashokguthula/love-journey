@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width = device-width , initial-scale = 1.0">
+
+    <title>Proposal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/journey.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/proposal.css') }}">
+
+</head>
+
+<body>
+    <main>
+
+    <section class="proposal-container">
+        <div class="moon-wrapper">
+            <div id="moon">
+                <div class="crater crater1"></div>
+                <div class="crater crater2"></div>
+                <div class="crater crater3"></div>
+            </div>
+        </div>
+
+        <div id="stars-container"></div>
+
+        <div id="heart-container"></div>
+
+        <div id="proposal-content">
+            <div id="proposal-card">
+                <h1 id="proposal-title"></h1>
+                <p id="proposal-message">
+                    Every star, every memory,
+                    every heartbeat...
+                    leads me to this one question.
+                </p>
+                <div class="proposal-buttons">
+                    <button id="yes-btn">
+                        ❤️ YES
+                    </button>
+                    <button id="no-btn">
+                        🙈 NO
+                    </button>
+                </div>
+            </div>
+</section>
+
+    </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/proposal.js') }}"></script>
+</body>
+
+</html>

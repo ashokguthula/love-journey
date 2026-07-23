@@ -3,14 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
-    <title>Our Journey❤️</title>
+    <title>our Journey to marriage❤️</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/journey.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
     <main>
         <section class="journey-container">
-    
+            <div class="moon-wrapper">
+                <div id="moon">
+                    <div class="crater crater1"></div>
+                    <div class="crater crater2"></div>
+                    <div class="crater crater3"></div>
+                </div>
+            </div>
+            <div id="quote-container">
+                <p id="quote-text"></p>
+            </div>
+            <div id="stars-container">
+            </div>
+            <div id="shooting-stars"></div>
+            <div id="memory-container"></div>
+            <div id="letter-container">
+                <div id="envelope">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-body">
+                        <div id="letter-paper">
+                            <p id="letter-text"></p>
+                        </div>
+                        <div class="envelope-front"></div>
+                    </div>     
+                </div>
+                <button id="continue-btn">
+                    ❤️ Continue Our Journey
+                </button>
+                <div id="letter"></div>
+            </div>
         </section>
     </main>
+    <div id="page-transition"></div>
+    <script src="{{ url_for('static', filename = 'js/journey.js') }}"></script>
 </body>
 </html>

@@ -4,9 +4,9 @@ const button=document.getElementById("ourFuture");
 //const butterflyWrapper = document.getElementById("butterfly-wrapper"); 
 const butterflycontainer = document.getElementById("butterfly-container"); 
 button.addEventListener("click", function(){
-    const butterflyCount = 100 ;
+    const butterflyCount = 80 ;
     for (let i = 0; i < butterflyCount ; i++) {
-        const delay = i * 1.5;
+        const delay = i * 5;
     
         setTimeout(function(){
 
@@ -90,6 +90,4 @@ notInterested.addEventListener("mouseenter", function(event) {
    
         
 }); 
-
-
 
