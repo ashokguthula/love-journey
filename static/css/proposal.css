@@ -9,7 +9,7 @@
 
     background:
         linear-gradient(
-        #f81109,
+        #000000,
         #132B54,
         #3A1C4D,
         #6E2957
@@ -41,7 +41,7 @@
 
     opacity: 0;
 
-    width:500px;
+    width:300px;
 
     padding:45px;
 
@@ -94,11 +94,15 @@
 }
 .proposal-buttons{
 
+    position:relative;
+
     display:flex;
 
     justify-content:center;
 
-    gap:25px;
+    gap:30px;
+
+    height:70px;
 
 }
 #proposal-title::after{
@@ -115,9 +119,12 @@
 }
 #yes-btn{
 
-    padding:16px 36px;
+    padding:16px 25px;
+
+    position: absolute;
 
     border:none;
+    left: 15%;
 
     border-radius:40px;
 
@@ -136,12 +143,134 @@
 
     border:none;
 
+    left: 75%;
+
     border-radius:40px;
 
     background:white;
 
+    font-size:18px;
+
     color:#ff4b87;
 
     cursor:pointer;
+
+    position:absolute;
+
+
+    transition:
+
+        left .35s ease,
+
+        top .35s ease,
+
+        transform .35s ease;
+
+}
+#floating-hearts{
+
+    position:absolute;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:3;
+
+}
+.floating-heart{
+
+    position:absolute;
+
+    font-size:20px;
+
+    color: #f14f85;
+
+    opacity:.38;
+
+    animation:
+        heartFloat linear infinite;
+
+}
+@keyframes heartFloat{
+
+    from{
+
+        transform:
+            translateY(100vh)
+            scale(.8);
+
+        opacity:0;
+
+    }
+
+    20%{
+
+        opacity:.18;
+
+    }
+
+    100%{
+
+        transform:
+            translateY(-120px)
+            scale(1.2);
+
+        opacity:0;
+
+    }
+
+}
+#moon-sparkles{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+}
+.sparkle{
+
+    position:absolute;
+
+    width:4px;
+
+    height:4px;
+
+    border-radius:50%;
+
+    background:white;
+
+    box-shadow:
+
+        0 0 8px white,
+
+        0 0 16px rgba(255,255,255,.7);
+
+    animation:
+
+        sparkle 2.5s ease-in-out infinite;
+
+}
+@keyframes sparkle{
+
+    0%,100%{
+
+        opacity:0;
+
+        transform:scale(.5);
+
+    }
+
+    50%{
+
+        opacity:1;
+
+        transform:scale(1.6);
+
+    }
 
 }

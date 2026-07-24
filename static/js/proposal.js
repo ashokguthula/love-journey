@@ -44,3 +44,98 @@ function typeTitle(){
 
 }
 
+const starsContainer = document.getElementById("stars-container");
+
+for(let i = 0; i < 120; i++){
+
+    const star = document.createElement("div");
+
+    star.classList.add("star");
+    starsContainer.appendChild(star);
+
+    star.style.left = Math.random()*100 + "%";
+    star.style.top = Math.random()*100 + "%";
+
+    star.style.animationDuration = (2 + Math.random()*3) + "s";
+
+    star.style.animationDelay = (Math.random()*5) + "s";
+
+}
+
+const floatingHearts =
+    document.getElementById("floating-hearts");
+
+function createHeart(){
+
+    const heart =
+        document.createElement("div");
+
+    heart.className="floating-heart";
+
+    heart.textContent="❤";
+
+    heart.style.left =
+        Math.random()*100+"%";
+
+    heart.style.animationDuration =
+        6+Math.random()*5+"s";
+
+    heart.style.fontSize =
+        30+Math.random()*20+"px";
+
+    floatingHearts.appendChild(heart);
+    
+    setTimeout(function(){
+
+        heart.remove();
+
+    },11000);
+}
+setInterval(createHeart,800);    
+
+const noBtn = document.getElementById("no-btn");
+
+const buttons = document.querySelector(".proposal-buttons");
+
+noBtn.addEventListener("mouseenter",function(){
+
+    const maxX = buttons.clientWidth - noBtn.offsetWidth;
+
+    const maxY = buttons.clientHeight - noBtn.offsetHeight;
+
+    const randomX = Math.random()*maxX;
+
+    const randomY = Math.random()*maxY;
+
+    noBtn.style.left = randomX+"px";
+
+    noBtn.style.top = randomY+"px";
+
+});
+const sparkleContainer =
+document.getElementById("moon-sparkles");
+
+for(let i=0;i<12;i++){
+
+    const sparkle = document.createElement("div");
+
+    sparkle.className="sparkle";
+
+    const angle = Math.random() * Math.PI * 2;
+
+    const radius = 95 + Math.random() * 35;
+
+    const center = 70;
+
+    const x = center + Math.cos(angle) * radius;
+
+    const y = center + Math.sin(angle) * radius;
+
+    sparkle.style.left = x + "px";
+    sparkle.style.top = y + "px";
+
+    sparkle.style.animationDelay= Math.random()*2.5+"s";
+
+    sparkleContainer.appendChild(sparkle);
+
+}
