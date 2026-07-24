@@ -274,3 +274,90 @@
     }
 
 }
+@keyframes yesClick{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    35%{
+
+        transform:scale(.90);
+
+    }
+
+    60%{
+
+        transform:scale(1.12);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+#yes-btn.clicked{
+
+    animation:yesClick .6s ease;
+
+    box-shadow:
+
+        0 0 20px #ff5d87,
+
+        0 0 40px #ff5d87,
+
+        0 0 80px #ff9cb7;
+
+
+}
+#heart-burst{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+    z-index:100;
+
+}
+.burst-heart{
+
+    position:absolute;
+
+    font-size:22px;
+
+    opacity:1;
+
+    animation:burstHeart 1.5s ease-out forwards;
+
+}
+@keyframes burstHeart{
+
+    0%{
+
+        opacity:1;
+
+        transform:
+            translate(0,0)
+            scale(.5);
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:
+            translate(var(--x),var(--y))
+            scale(1.5);
+
+    }
