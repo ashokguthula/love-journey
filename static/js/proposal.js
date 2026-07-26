@@ -1,8 +1,18 @@
 console.log("Proposal.js Loaded!");
-
 const proposalCard = document.getElementById("proposal-card");
 const burstContainer = document.getElementById("heart-burst");
+const screenGlow = document.getElementById("screen-glow");
+const fireworksContainer = document.getElementById("fireworks-container");
+const memoryImages = [
 
+    "photo1.png",
+    "photo2.png",
+    "photo3.png",
+    "photo4.png",
+    "photo5.png",
+    "photo6.png"
+];
+const heartGrid = [];
 window.addEventListener("load",function(){
 
     setTimeout(function(){
@@ -15,7 +25,7 @@ window.addEventListener("load",function(){
 
         typeTitle();
 
-    },5000);
+    },900);
 
 });
 const proposalTitle =
@@ -145,6 +155,130 @@ yesBtn.addEventListener("click",function(){
 
     yesBtn.classList.add("clicked");
     createHeartBurst();
+    screenGlow.classList.add("show");
+
+    setTimeout(function(){
+
+        createFirework(
+            window.innerWidth*0.25,
+            window.innerHeight*0.35
+        );
+
+    },300);
+    setTimeout(function(){
+
+        createFirework(
+            window.innerWidth*0.5,
+            window.innerHeight*0.15
+        );
+
+    },400);
+    setTimeout(function(){
+
+        createFirework(
+            window.innerWidth*0.05,
+            window.innerHeight*0.75
+        );
+
+    },700);
+    setTimeout(function(){
+
+        createFirework(
+            window.innerWidth*0.85,
+            window.innerHeight*0.65
+        );
+
+    },900);
+    setTimeout(function(){
+
+        createFirework(
+            window.innerWidth*0.35,
+            window.innerHeight*0.55
+        );
+
+    },900);
+    setTimeout(function(){
+
+        createFirework(
+            window.innerWidth*0.25,
+            window.innerHeight*0.35
+        );
+
+    },900);
+    setTimeout(function(){
+
+        createFirework(
+            window.innerWidth*0.45,
+            window.innerHeight*0.10
+        );
+
+    },1200);
+
+    setTimeout(function(){
+
+        createFirework(
+            window.innerWidth*0.75,
+            window.innerHeight*0.25
+        );
+
+    },1500);
+
+    setTimeout(function(){
+
+        createFirework(
+            window.innerWidth*0.5,
+            window.innerHeight*0.2
+        );
+
+    },2100);
+    setTimeout(function(){
+        proposalCard.classList.add("exit");
+        },2600);
+    
+    setTimeout(function(){
+        generateHeartGrid();
+        /*heartGrid.forEach(cell=>{
+
+            const dot =
+            document.createElement("div");
+
+            dot.style.position="absolute";
+
+            dot.style.width="6px";
+            dot.style.height="6px";
+
+            dot.style.borderRadius="50%";
+
+            dot.style.background="red";
+
+            dot.style.left=cell.x+"px";
+            dot.style.top=cell.y+"px";
+            dot.style.zIndex = "100";
+
+            document.body.appendChild(dot);
+
+        });*/
+
+        createMemories();
+
+        setTimeout(function(){
+
+            buildMemoryHeart();
+
+            setTimeout(function(){
+
+                memories.forEach(memory => {
+
+                    memory.element.style.opacity = "1";
+
+                });
+
+            }, 300);
+
+        }, 100);
+    
+
+    },4000);
 
 });
 function createHeartBurst(){
@@ -182,8 +316,199 @@ for(let i=0;i<40;i++){
 
             heart.remove();
 
-        },15000);
+        },1500);
 
     }
 
+}
+function createFirework(x,y){
+    for(let i = 0 ; i<40 ; i++){
+        const particle = document.createElement("div");
+
+        particle.className = "firework";
+
+        particle.style.left = x +"px";
+        particle.style.top = y +"px";
+
+        const angle = (360/24)*i;
+
+        particle.style.setProperty(
+            "--angle",
+            angle+"deg"
+        );
+
+        particle.style.setProperty(
+            "--distance",
+            (90+Math.random()*40)+"px"
+        );
+
+        const colors=[
+
+            "#FFD700",
+            "#FF66CC",
+            "#66CCFF",
+            "#FFFFFF",
+            "#FF8A65"
+
+            ];
+
+        const fireworkColor = colors[Math.floor(Math.random()*colors.length)];
+
+        particle.style.color = fireworkColor;
+        particle.style.background = fireworkColor;
+
+        fireworksContainer.appendChild(particle);
+        setTimeout(function(){
+            particle.remove();
+        },2000);
+    }
+}
+
+function generateHeartGrid(){
+
+    heartGrid.length = 0;
+
+    const photoWidth = 48;
+    const photoHeight = 58;
+
+    const spacingX = photoWidth;
+    const spacingY = photoHeight;
+
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight * 0.58;
+
+    // Two upper lobes
+    const lobes = [
+        { row: 0, col: -5 },
+        { row: 0, col: -4 },
+        { row: 0, col: -3 },
+        { row: 0, col: -2 },
+
+        { row: 0, col: 2 },
+        { row: 0, col: 3 },
+        { row: 0, col: 4 },
+        { row: 0, col: 5 },
+
+        { row: 1, col: -6 },
+        { row: 1, col: -5 },
+        { row: 1, col: -4 },
+        { row: 1, col: -3 },
+        { row: 1, col: -2 },
+
+        { row: 1, col: 2 },
+        { row: 1, col: 3 },
+        { row: 1, col: 4 },
+        { row: 1, col: 5 },
+        { row: 1, col: 6 }
+    ];
+
+    lobes.forEach(cell => {
+
+        heartGrid.push({
+            x: centerX + cell.col * spacingX,
+            y: centerY + cell.row * spacingY
+        });
+
+    });
+
+    // Main body
+    const bodyRows = [
+        15,
+        15,
+        13,
+        11,
+        9,
+        7,
+        5,
+        3,
+        1
+    ];
+
+    bodyRows.forEach((count, rowIndex) => {
+
+        const row = rowIndex + 2;
+
+        const start = -(count - 1) / 2;
+
+        for(let i = 0; i < count; i++){
+
+            const col = start + i;
+
+            heartGrid.push({
+                x: centerX + col * spacingX,
+                y: centerY + row * spacingY
+            });
+
+        }
+
+    });
+
+    console.log("Heart Cells:", heartGrid.length);
+
+}
+
+function buildMemoryHeart(){
+
+    memories.forEach((memory, index) => {
+
+        const point = heartGrid[index];
+
+        if(!point) return;
+
+        memory.element.style.left =
+            point.x + "px";
+
+        memory.element.style.top =
+            point.y + "px";
+
+    });
+
+}
+const memoryContainer = document.getElementById("memory-container");
+
+const memories = [];
+
+
+function createMemories(){
+
+    // Remove old photos if this function runs again
+    memoryContainer.innerHTML = "";
+
+    memories.length = 0;
+
+    heartGrid.forEach((point, index) => {
+
+        const photo = document.createElement("img");
+
+        // Cycle through our 6 photos
+        const src = memoryImages[index % memoryImages.length];
+
+        photo.src = `/static/images/photos/${src}`;
+
+        photo.className = "proposal-memory";
+
+        // Start from the center
+        photo.style.left = (window.innerWidth / 2) + "px";
+
+        photo.style.top =(window.innerHeight * 0.58) + "px";
+
+        // No random rotation for now
+        photo.style.transform = "rotate(0deg)";
+
+        memoryContainer.appendChild(photo);
+
+        memories.push({
+
+            element: photo,
+
+            target: point
+
+        });
+
+    });
+
+    console.log(
+        "Memory tiles created:",
+        memories.length
+    );
 }

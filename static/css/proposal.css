@@ -361,3 +361,150 @@
             scale(1.5);
 
     }
+}
+#screen-glow{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,120,180,.45),
+            rgba(255,120,180,.18),
+            transparent 90%
+        );
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:
+        opacity 1.2s ease;
+
+    z-index:90;
+
+}
+#screen-glow.show{
+
+    opacity:1;
+
+}
+#fireworks-container{
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 95;
+}
+.firework{
+
+    position:absolute;
+
+    width:4px;
+
+    height:25px;
+
+    border-radius:20px;
+
+    transform-origin:center bottom;
+
+    animation:fireworkBurst 1.4s ease-out forwards;
+
+    box-shadow:
+        0 0 8px currentColor,
+        0 0 18px currentColor;
+
+}
+@keyframes fireworkBurst{
+
+    0%{
+
+        opacity:1;
+
+        transform:
+            rotate(var(--angle))
+            translateY(0)
+            scaleY(.3);
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:
+            rotate(var(--angle))
+            translateY(calc(var(--distance)*-1))
+            scaleY(1);
+
+    }
+
+}
+@keyframes proposalExit{
+    0%{
+        opacity: 1;
+        transform: translateY(0)  scale(1);
+           filter: blur(0px);
+    }
+    50%{
+        opacity: 0.5;
+        transform: translateY(30px) scale(0.52);
+        filter: blur(4px);
+    }
+    100%{
+        opacity: 0;
+        transform: translateY(60px) scale(0);
+
+        filter: blur(8px);
+    }
+}
+#proposal-card.exit{
+    animation: proposalExit 2.5s ease forwards;
+
+    pointer-events: none;
+}
+#memory-container{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:15;
+
+}
+
+.proposal-memory{
+
+    position:absolute;
+
+    width: 25px;
+
+    height:30px;
+
+    object-fit:cover;
+
+    background:white;
+
+    box-sizing: border-box;
+
+
+    box-shadow:0 10px 25px rgba(0,0,0,.30);
+
+    transition:
+
+        left 2.8s ease,
+
+        top 2.8s ease,
+
+        transform 2.8s ease;
+    transform: translate(-50%, -50%);
+    
+}

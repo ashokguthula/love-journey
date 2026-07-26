@@ -4,7 +4,7 @@ const button=document.getElementById("ourFuture");
 //const butterflyWrapper = document.getElementById("butterfly-wrapper"); 
 const butterflycontainer = document.getElementById("butterfly-container"); 
 button.addEventListener("click", function(){
-    const butterflyCount = 80 ;
+    const butterflyCount = 50 ;
     for (let i = 0; i < butterflyCount ; i++) {
         const delay = i * 5;
     

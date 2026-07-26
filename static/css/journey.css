@@ -329,7 +329,7 @@ main {
     object-fit:cover;
     transform: rotate(var(--rotation));
     opacity: 0;
-
+        
 }
 .memory:hover{
 
