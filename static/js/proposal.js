@@ -5,14 +5,106 @@ const screenGlow = document.getElementById("screen-glow");
 const fireworksContainer = document.getElementById("fireworks-container");
 const memoryImages = [
 
-    "photo1.png",
-    "photo2.png",
-    "photo3.png",
-    "photo4.png",
-    "photo5.png",
-    "photo6.png"
+    "Photo1.png",
+    "Photo2.png",
+    "Photo3.png",
+    "Photo4.png",
+    "Photo5.png",
+    "Photo6.png",
+    "Photo7.png",
+    "Photo8.png",
+    "Photo9.png",
+    "Photo10.png",
+    "Photo11.png",
+    "Photo12.png",
+    "Photo13.png",
+    "Photo14.png",
+    "Photo15.png",
+    "Photo16.png",
+    "Photo17.png",
+    "Photo18.png",
+    "Photo19.png",
+    "Photo20.png",
+    "Photo21.png",
+    "Photo22.png",
+    "Photo23.png",
+    "Photo24.png",
+    "Photo25.png",
+    "Photo26.png",
+    "Photo27.png",
+    "Photo28.png",
+    "Photo29.png",
+    "Photo30.png",
+    "Photo31.png",
+    "Photo32.png",
+    "Photo33.png",
+    "Photo34.png",
+    "Photo35.png",
+    "Photo36.png",
+    "Photo37.png",
+    "Photo38.png",
+    "Photo39.png",
+    "Photo40.png",
+    "Photo41.png"
 ];
 const heartGrid = [];
+const loveLetterContainer =
+    document.getElementById("love-letter-container");
+
+const loveLetter =
+    document.getElementById("love-letter");
+
+
+/* =========================================
+   SHOW SMALL LETTER
+   ========================================= */
+
+function showLoveLetter() {
+
+    loveLetterContainer.style.opacity = "1";
+
+    loveLetterContainer.style.pointerEvents = "auto";
+
+}
+
+
+/* =========================================
+   CLICK LETTER
+   ========================================= */
+
+loveLetter.addEventListener("click", function () {
+
+    /* Stage 1:
+       Fly from top-left → center
+    */
+
+    if (!loveLetterContainer.classList.contains("center")) {
+
+        loveLetterContainer.classList.add("center");
+
+        return;
+
+    }
+
+
+    /* Stage 2:
+       Open envelope + expand paper
+    */
+
+    if (!loveLetterContainer.classList.contains("opened")) {
+
+        loveLetterContainer.classList.add("open");
+
+        loveLetter.classList.add("opened");
+
+        loveLetterContainer.classList.add("expanded");
+        setTimeout(function(){
+            typeLetter();
+        }, 1500);
+
+    }
+
+});
 window.addEventListener("load",function(){
 
     setTimeout(function(){
@@ -279,6 +371,12 @@ yesBtn.addEventListener("click",function(){
     
 
     },4000);
+    setTimeout(function(){
+
+        loveLetterContainer.style.opacity = "1";
+        loveLetterContainer.style.pointerEvents = "auto";
+
+    }, 7000);
 
 });
 function createHeartBurst(){
@@ -368,78 +466,66 @@ function generateHeartGrid(){
 
     heartGrid.length = 0;
 
-    const photoWidth = 48;
-    const photoHeight = 58;
-
+    const photoWidth = 25;
+    const photoHeight = 30;
+    
     const spacingX = photoWidth;
     const spacingY = photoHeight;
 
     const centerX = window.innerWidth / 2;
-    const centerY = window.innerHeight * 0.58;
+    const centerY = window.innerHeight * 0.40;
 
-    // Two upper lobes
-    const lobes = [
-        { row: 0, col: -5 },
-        { row: 0, col: -4 },
-        { row: 0, col: -3 },
-        { row: 0, col: -2 },
+    /*
+        Each row describes the columns occupied.
 
-        { row: 0, col: 2 },
-        { row: 0, col: 3 },
-        { row: 0, col: 4 },
-        { row: 0, col: 5 },
+        The empty middle in the first two rows
+        creates the heart indentation.
+    */
 
-        { row: 1, col: -6 },
-        { row: 1, col: -5 },
-        { row: 1, col: -4 },
-        { row: 1, col: -3 },
-        { row: 1, col: -2 },
+    const rows = [
 
-        { row: 1, col: 2 },
-        { row: 1, col: 3 },
-        { row: 1, col: 4 },
-        { row: 1, col: 5 },
-        { row: 1, col: 6 }
+        // top lobes
+        [-6,-5,-4,3,4,5],
+
+        [-7,-6,-5,-4,-3,2,3,4,5,6],
+
+        // connect the lobes
+        [-8,-7,-6,-5,-4,-3,-2,1,2,3,4,5,6,7],
+
+        [-8,-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7],
+
+        [-7.5,-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,6.5],
+
+        [-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6],
+
+        [-6,-5,-4,-3,-2,-1,0,1,2,3,4,5],
+
+        [-5,-4,-3,-2,-1,0,1,2,3,4],
+
+        [-4,-3,-2,-1,0,1,2,3],
+
+        [-3,-2,-1,0,1,2],
+
+        [-2,-1,0,1,1.5],
+
+        [-1,0,1],
+        [0]
+
     ];
 
-    lobes.forEach(cell => {
+    rows.forEach((columns, rowIndex) => {
 
-        heartGrid.push({
-            x: centerX + cell.col * spacingX,
-            y: centerY + cell.row * spacingY
-        });
-
-    });
-
-    // Main body
-    const bodyRows = [
-        15,
-        15,
-        13,
-        11,
-        9,
-        7,
-        5,
-        3,
-        1
-    ];
-
-    bodyRows.forEach((count, rowIndex) => {
-
-        const row = rowIndex + 2;
-
-        const start = -(count - 1) / 2;
-
-        for(let i = 0; i < count; i++){
-
-            const col = start + i;
+        columns.forEach(col => {
 
             heartGrid.push({
+
                 x: centerX + col * spacingX,
-                y: centerY + row * spacingY
+
+                y: centerY + rowIndex * spacingY
+
             });
 
-        }
+        });
 
     });
 
@@ -455,11 +541,13 @@ function buildMemoryHeart(){
 
         if(!point) return;
 
-        memory.element.style.left =
-            point.x + "px";
+        memory.element.style.left = point.x + "px";
 
-        memory.element.style.top =
-            point.y + "px";
+        memory.element.style.top = point.y + "px";
+
+        memory.element.style.transform = "translate(-50%, -50%) scale(1)";
+
+        memory.element.style.opacity = "1";
 
     });
 
@@ -493,7 +581,12 @@ function createMemories(){
         photo.style.top =(window.innerHeight * 0.58) + "px";
 
         // No random rotation for now
-        photo.style.transform = "rotate(0deg)";
+        const rotation = Math.random() * 20 - 10;
+
+        photo.style.setProperty(
+            "--rotation",
+            rotation + "deg"
+            );
 
         memoryContainer.appendChild(photo);
 
@@ -512,3 +605,135 @@ function createMemories(){
         memories.length
     );
 }
+window.addEventListener("resize", function(){
+
+    if(heartGrid.length === 0) return;
+
+    generateHeartGrid();
+
+    buildMemoryHeart();
+
+});
+const letterText = document.getElementById("letter-text");
+
+const message = 
+`బుజ్జి నాకు ప్రేమగా మాట్లాడటం రాదు, కానీ పిచ్చిగా ప్రేమించడం వచ్చు. నేను ప్రేమించిన వారు ఎప్పుడు సంతోషంగా ఉండాలి అనుకుంటాను. అందుకే ప్రేమగా ప్రాణంగా చూసుకుంటాను.నేను మాట్లాడే మాటల్లో ప్రేమ కనబడక పోవచ్చు, కానీ నా మనస్సులో చచ్చిపోయే అంత ప్రేమ ఉంటుంది. నువ్వు నాకు ఎంత దూరంగా ఉన్న ఎప్పుడు నా గుండెల్లోనే ఉంటావు. జీవితంలో సంతోషంగా ఉండాలి అంటే ఆస్తులే అవసరం లేదు. మనమే ఆస్తిగా భావించే ప్రేమించిన మనిషి తోడుంటే చాలు. ఈ ప్రపంచంలో విలువైనదంటూ ఏది లేదు.. నీ నుండి నేను పొందే ప్రేమ తప్ప.నా మనసుకి మాటలొస్తే.... అది పలికే తొలి మాట... నువ్వంటే నాకిష్టమని.నువ్వు ఎదురు చూసే చూపు నా కోసమే అయితే నువ్వు గడిపే ప్రతి ఒక్క క్షణం నా కోసమే అయితే... నువ్వు ఆలోచించే ప్రతి ఆలోచన నా కోసమే అయితే... నా జీవితం నీకే అంకితం న్నాన. ❤️`;
+
+let letterIndex = 0;
+
+function typeLetter(){
+
+    if(!letterText) {
+        console.error("letter-text element not found!");
+        return;
+    }
+
+    if(letterIndex < message.length){
+
+        letterText.textContent += message[letterIndex];
+
+        letterIndex++;
+
+        setTimeout(typeLetter, 45);
+
+    }
+    else {
+
+    const signature =
+        document.getElementById("letter-signature");
+
+    signature.style.opacity = "1";
+
+    signature.style.transform =
+        "translateY(0)";
+
+
+        setTimeout(function(){
+
+            const finalLine =
+                document.getElementById("letter-final");
+
+            finalLine.style.opacity = "1";
+
+            finalLine.style.transform =
+                "translateY(0)";
+
+            setTimeout(function(){
+
+                loveLetterContainer.classList.add("closing");
+
+            }, 100);
+            setTimeout(function(){
+
+                const finalProposal =
+                    document.getElementById("final-proposal");
+
+                    finalProposal.classList.add("show");
+
+            }, 7000);
+            
+
+        }, 200);
+    }
+    
+}
+const finalYes =
+    document.getElementById("final-yes");
+
+const finalNo =
+    document.getElementById("final-no");
+
+const finalProposal =
+    document.getElementById("final-proposal");
+finalNo.addEventListener("mouseenter", function(){
+
+    const container =
+        document.querySelector(".final-buttons");
+
+    const maxX =
+        container.clientWidth - finalNo.offsetWidth;
+
+    const maxY =
+        container.clientHeight - finalNo.offsetHeight;
+
+    const randomX =
+        (Math.random() * maxX) - maxX / 2;
+
+    const randomY =
+        (Math.random() * maxY) - maxY / 2;
+
+    finalNo.style.transform =
+        `translate(${randomX}px, ${randomY}px)`;
+
+});
+finalNo.addEventListener("touchstart", function(event){
+
+    event.preventDefault();
+
+    const container =
+        document.querySelector(".final-buttons");
+
+    const maxX =
+        container.clientWidth - finalNo.offsetWidth;
+
+    const maxY =
+        container.clientHeight - finalNo.offsetHeight;
+
+    const randomX =
+        (Math.random() * maxX) - maxX / 2;
+
+    const randomY =
+        (Math.random() * maxY) - maxY / 2;
+
+    finalNo.style.transform =
+        `translate(${randomX}px, ${randomY}px)`;
+
+});
+finalYes.addEventListener("click", function(){
+
+    finalYes.classList.add("final-yes-clicked");
+
+    finalProposal.classList.add("celebration");
+
+});
+

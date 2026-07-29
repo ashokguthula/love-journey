@@ -141,15 +141,10 @@ const quoteText = document.getElementById("quote-text");
 
 const quotes = [
 
-    "Every beautiful memory began with a single hello.",
-
-    "Some people become home without ever building a house.",
-
-    "The moon remembers every promise made beneath it.",
-
-    "Every heartbeat has a story waiting to be told.",
-
-    "You turned ordinary moments into unforgettable memories."
+    "ప్రతిరోజు నిన్ను కలవలేకపోవచ్చు బంగారం కానీ..",
+    "ప్రతిక్షణం నిన్ను తలుచుకుంటూనే ఉంటాను.",
+    "ప్రతి నిమిషం నీతో మాట్లాడలేకపోవచ్చు కానీ..",
+    "నీతో మాట్లాడే నిమిషం కోసం ప్రతిక్షణం ఎదురుచూస్తూనే ఉంటాను నాన్న❤️."
 
 ];
 
@@ -200,15 +195,9 @@ envelope.addEventListener("click",function(){
 
 const letter =
 
-    `My Dear darling❤️,
+    `ప్రియమైన శ్రీమతి💞,
 
-    Every step with you became
-    a memory I'll always treasure.
-
-    Thank you for making
-    ordinary days feel magical.
-
-    Forever Yours.`;
+    ఒక్కటి గుర్తుపెట్టుకో నేను నీతో మాట్లాడకపోయినా, నువ్వు నాతో మాట్లాడకపోయినానేను నిన్ను మర్చిపోతాను అనుకోవడం నీపొరపాటే...! నేను నిన్ను మర్చిపోవడంఈ జన్మలో జరగదు....!!ఎందుకంటే... ఎందుకంటే...నువ్వు పరిచయం అయ్యింది నా మనసుకికాదు, నా ప్రాణానికి... మనసు మారుతుందేమోకానీ... ప్రాణం ఎప్పటికీ మారదు...!!నా ప్రాణం ఉన్నా... పోయినా... నీ మీదప్రేమ ఎప్పటికీ పోదు బంగారం...!!`;
 
 const letterText = document.getElementById("letter-text");
 const continueBtn =document.getElementById("continue-btn");
@@ -240,6 +229,7 @@ envelope.addEventListener("click",function(){
     envelope.classList.add("envelope-open");
 
     letterText.textContent = "";
+
     letterText.classList.remove("finished");
 
     index = 0;
